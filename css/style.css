@@ -287,6 +287,14 @@ body {
     line-height: 1.5;
 }
 
+.action-link {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold-text);
+}
+
 /* ═══════════════ RSVP ═══════════════ */
 .rsvp-section {
     max-width: 550px;
@@ -299,6 +307,16 @@ body {
     font-size: clamp(1.8rem, 5vw, 2.4rem);
     font-weight: 400;
     text-align: center;
+    color: var(--gold-text);
+    margin-bottom: 0.5rem;
+}
+
+.rsvp-prazo {
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
     color: var(--gold-text);
     margin-bottom: 0.5rem;
 }
@@ -575,6 +593,15 @@ body {
     font-family: var(--font-script);
     font-size: 1.8rem;
     color: var(--gold-text);
+}
+
+/* lista de presentes: discreta, fora do fluxo de confirmação */
+.footer-gift {
+    margin-top: 0.75rem;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 /* ═══════════════ SCROLL REVEAL ═══════════════ */

@@ -2,12 +2,11 @@
 // Textos dos avisos no grupo do WhatsApp (confirmação de presença e presente escolhido).
 require_once __DIR__ . '/whatsapp.php';
 
-// Uma mensagem por evento (família ou amigos) com as pessoas recém-confirmadas e o total.
+// Uma mensagem por evento com as pessoas recém-confirmadas e o total.
 function avisar_confirmacao(PDO $pdo, array $novos, $quem_confirmou): void
 {
     $eventos = [
-        1 => ['titulo' => 'Chá em família (15/11)', 'total' => 'no chá em família'],
-        2 => ['titulo' => 'Chá dos amigos (21/11)', 'total' => 'no chá dos amigos'],
+        3 => ['titulo' => 'Casamento (20/02)', 'total' => 'no casamento'],
     ];
 
     $quem = null;
@@ -22,7 +21,7 @@ function avisar_confirmacao(PDO $pdo, array $novos, $quem_confirmou): void
     foreach ($novos as $g) $porEvento[(int)$g['invited_cha']][] = trim($g['full_name']);
 
     foreach ($porEvento as $tipo => $nomes) {
-        $evento = $eventos[$tipo] ?? ['titulo' => 'Chá de Casa', 'total' => 'no chá'];
+        $evento = $eventos[$tipo] ?? ['titulo' => 'Casamento', 'total' => 'no casamento'];
         $st = $pdo->prepare('SELECT COUNT(*) AS convidados, SUM(confirmed = 1) AS confirmados FROM wp_torti_guests WHERE invited_cha = ?');
         $st->execute([$tipo]);
         $t = $st->fetch();

@@ -29,8 +29,7 @@ if (count($palavras_busca) < 2) {
     exit;
 }
 
-$cha_tipo = filter_var($_POST['cha_tipo'] ?? $_GET['cha_tipo'] ?? 1, FILTER_VALIDATE_INT);
-if (!in_array($cha_tipo, [1, 2])) $cha_tipo = 1;
+$cha_tipo = 3; // convidados do casamento (1 e 2 eram o chá em família e o dos amigos)
 
 $stmt = $pdo->prepare("SELECT id, full_name, family_id FROM wp_torti_guests WHERE invited_cha = :tipo");
 $stmt->execute(['tipo' => $cha_tipo]);

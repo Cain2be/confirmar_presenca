@@ -1,6 +1,5 @@
 const API = 'api';
-const CHA_TIPO = window.CHA_TIPO || 1;
-const CHA_DATA = window.CHA_DATA || '2026-11-15T15:00:00-03:00';
+const CHA_DATA = '2027-02-20T17:00:00-03:00';
 
 // ── Countdown ──
 function initCountdown() {
@@ -52,7 +51,7 @@ searchBtn.addEventListener('click', function () {
     fetch(`${API}/search.php`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: 'nome=' + encodeURIComponent(nome) + '&cha_tipo=' + CHA_TIPO,
+        body: 'nome=' + encodeURIComponent(nome),
     })
         .then(r => r.json())
         .then(data => {
@@ -93,7 +92,7 @@ function loadFamily(familyId) {
     fetch(`${API}/family.php`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: 'family_id=' + familyId + '&cha_tipo=' + CHA_TIPO,
+        body: 'family_id=' + familyId,
     })
         .then(r => r.json())
         .then(data => {

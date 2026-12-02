@@ -1,6 +1,6 @@
 <?php
 // Monitor da lista de presentes (Meu Chá de Panela) → aviso no grupo do WhatsApp.
-// Roda pela Cron da Hostinger a cada 5 minutos:  php /caminho/chadecasanova/api/presentes-monitor.php
+// Roda pela Cron da Hostinger a cada 5 minutos:  php /caminho/casamento/api/presentes-monitor.php
 //
 // Entra no painel do casal pela mesma API que o site deles usa (api/login-user e api/list-user),
 // compara cada presente com a última leitura (tabela wp_torti_presentes_vistos) e avisa quem
