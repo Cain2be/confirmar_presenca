@@ -3,6 +3,7 @@ name: Deploy to Hostinger
 on:
   push:
     branches: [main]
+  workflow_dispatch:   # permite rodar o deploy pelo GitHub sem precisar de commit
 
 jobs:
   deploy:
@@ -16,6 +17,11 @@ jobs:
           server: ${{ secrets.SFTP_HOST }}
           username: ${{ secrets.FTP_USER }}
           password: ${{ secrets.FTP_PASSWORD }}
+          # FTP puro tinha a conexão de dados derrubada pela Hostinger; com FTPS funciona.
+          # O certificado é *.hstgr.io (não bate com ftp.caiostabile.com.br), por isso "loose":
+          # a conexão é criptografada, só não valida o nome. Aprovado pelo Caio em 02/12/2026.
+          protocol: ftps
+          security: loose
           server-dir: casamento/
           exclude: |
             **/.git*
