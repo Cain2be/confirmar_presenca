@@ -7,6 +7,14 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+// Confirmações até 30/01/2027 (horário de Brasília). A tela também bloqueia, mas quem garante é aqui.
+$fuso = new DateTimeZone('America/Sao_Paulo');
+$agora = new DateTime('now', $fuso);
+if ($agora >= new DateTime('2027-01-31 00:00:00', $fuso)) {
+    echo json_encode(['success' => false, 'erro' => 'O prazo para confirmar presença terminou em 30 de janeiro.']);
+    exit;
+}
+
 $ids_raw = $_POST['ids'] ?? '';
 $quem_confirmou = filter_var($_POST['quem_confirmou'] ?? 0, FILTER_VALIDATE_INT);
 $telefone_bruto = trim($_POST['telefone'] ?? '');
@@ -34,8 +42,6 @@ $stmt = $pdo->prepare("SELECT id, full_name, confirmed, invited_cha FROM wp_tort
 $stmt->execute($ids);
 $novos = array_values(array_filter($stmt->fetchAll(), fn($g) => (int)$g['confirmed'] !== 1));
 
-$fuso = new DateTimeZone('America/Sao_Paulo');
-$agora = new DateTime('now', $fuso);
 $data_hora = $agora->format('Y-m-d H:i:s');
 
 $stmtComTel = $pdo->prepare("

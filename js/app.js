@@ -155,7 +155,13 @@ function loadFamily(familyId) {
                         '&telefone=' + encodeURIComponent(telefone),
                 })
                     .then(r => r.json())
-                    .then(() => {
+                    .then(data => {
+                        if (!data.success) {
+                            confirmBtn.disabled = false;
+                            confirmBtn.textContent = 'Confirmar Presença';
+                            alert(data.erro || 'Erro ao confirmar. Tente novamente.');
+                            return;
+                        }
                         searchBtn.style.display = 'none';
                         resultsDiv.innerHTML = `
                             <div class="rsvp-sucesso">
@@ -175,6 +181,14 @@ function loadFamily(familyId) {
 
             resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
         });
+}
+
+// Prazo de confirmação: até 30/01 (o confirm.php também bloqueia).
+if (Date.now() >= new Date('2027-01-31T00:00:00-03:00').getTime()) {
+    document.querySelector('.rsvp-prazo').textContent = 'Confirmações encerradas';
+    document.querySelector('#rsvp .section-subtitle').remove();
+    document.querySelector('.rsvp-container').innerHTML =
+        '<p class="rsvp-msg">O prazo para confirmar presença terminou em 30 de janeiro. Se precisar, fale com os noivos.</p>';
 }
 
 function esc(str) {
