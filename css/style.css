@@ -595,15 +595,6 @@ body {
     color: var(--gold-text);
 }
 
-/* lista de presentes: discreta, fora do fluxo de confirmação */
-.footer-gift {
-    margin-top: 0.75rem;
-    font-size: 0.7rem;
-    color: var(--text-muted);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
 /* ═══════════════ SCROLL REVEAL ═══════════════ */
 .js .reveal {
     opacity: 0;
