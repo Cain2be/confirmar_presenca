@@ -597,6 +597,22 @@ body {
     color: var(--gold-text);
 }
 
+.footer-btn {
+    align-self: center;
+    margin-top: 1rem;
+    padding: 0.6rem 1.4rem;
+    border: 1px solid var(--gold-line);
+    border-radius: 999px;
+    color: var(--gold-text);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.footer-btn:hover { background: var(--gold-wash); }
+
 /* ═══════════════ SCROLL REVEAL ═══════════════ */
 .js .reveal {
     opacity: 0;
