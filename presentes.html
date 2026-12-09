@@ -38,7 +38,8 @@
         .pd-ajuda { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.9rem; line-height: 1.5; }
         .pd-chave-box { margin-top: 1.1rem; padding: 0.9rem; border: 1px dashed var(--blue-line); border-radius: 10px; display: flex; flex-direction: column; align-items: center; gap: 0.35rem; }
         .pd-chave-rotulo { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); }
-        .pd-chave { font-size: 0.95rem; font-weight: 600; color: var(--blue); word-break: break-all; }
+        .pd-chave { font-size: 0.85rem; font-weight: 600; color: var(--blue); overflow-wrap: anywhere; }
+        .pd-titular { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.25rem; }
         .pd-copiar-chave { border: 1px solid var(--blue-line); background: none; color: var(--blue); border-radius: 999px; padding: 0.35rem 1rem; font: 600 0.72rem var(--font-sans); cursor: pointer; }
         .pd-obrigado { font-family: var(--font-serif); font-style: italic; font-size: 1.15rem; color: var(--blue); margin-top: 1rem; }
     </style>
@@ -77,6 +78,7 @@
                 <div class="pd-chave-box">
                     <span class="pd-chave-rotulo">Ou pague pela chave Pix</span>
                     <span class="pd-chave" id="pix-chave"></span>
+                    <span class="pd-titular" id="pix-titular"></span>
                     <button class="pd-copiar-chave" id="pix-copiar-chave">Copiar chave</button>
                 </div>
             </div>
@@ -85,8 +87,15 @@
     </dialog>
 
     <script>
-    // Recebedor do Pix. nome: até 25 letras, cidade: até 15 (sem acento; o código Pix só aceita ASCII).
-    const PIX = { chave: 'lorenaribeiro09@hotmail.com', nome: 'CAIO E LOOH', cidade: 'RIBEIRAO PRETO' };
+    // Recebedor do Pix. chave de e-mail sempre em minúsculas (é assim que o Pix registra).
+    // nome: até 25 letras, cidade: até 15 (sem acento; o código Pix só aceita ASCII).
+    // titular: só aparece na tela, para o convidado reconhecer o nome que o banco vai mostrar.
+    const PIX = {
+        chave: 'lorenaribeiro29.04.2004@gmail.com',
+        nome: 'LORENA SILVA RIBEIRO',
+        cidade: 'RIBEIRAO PRETO',
+        titular: 'Lorena Silva Ribeiro · Banco do Brasil',
+    };
 
     const ICONES = {
         cafe: '<path d="M10 2v2"/><path d="M14 2v2"/><path d="M6 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/>',
@@ -177,7 +186,8 @@
             el('pix-ajuda').textContent = valor === null
                 ? 'Copie o código, abra o app do seu banco em Pix copia e cola, cole e digite o valor que quiser.'
                 : 'Copie o código, abra o app do seu banco em Pix copia e cola e cole. O valor já vem preenchido.';
-            el('pix-chave').textContent = PIX.chave;
+            el('pix-chave').innerHTML = PIX.chave.replace('@', '@<wbr>');   // em tela estreita quebra depois do @
+            el('pix-titular').textContent = PIX.titular;
             el('pix-copiar').textContent = 'Copiar código Pix';
             el('pix-copiar-chave').textContent = 'Copiar chave';
         }
