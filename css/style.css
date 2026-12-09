@@ -7,27 +7,29 @@
 }
 
 :root {
-    /* Tema branco e dourado.
-       --gold (tom da logo) só sobre a foto escura e em detalhes (estrelas, linhas, ícones):
-       sobre branco ele tem contraste 1,9:1 e não serve para texto.
-       --gold-text (5,1:1 sobre branco) é o dourado de todo texto e botão sobre fundo claro. */
+    /* Tema azul e dourado.
+       --blue (9:1 sobre branco) é a cor de todo texto e botão sobre fundo claro.
+       --gold (tom da logo) só sobre a foto e em detalhes (estrelas, linhas): sobre branco
+       tem contraste 1,9:1 e não serve para texto. --gold-icon (3,4:1 sobre --gold-soft)
+       é o dourado dos ícones nos círculos. */
+    --blue: #2C4A6E;
+    --blue-line: #6B8DB5;
+    --blue-wash: #E8EEF4;
     --gold: #E4B435;
-    --gold-text: #8A6914;
-    --gold-line: #A8862E;
-    --gold-wash: #F8F1DF;
+    --gold-icon: #9A7A24;
     --gold-soft: #F5ECD7;
     --bg: #FFFFFF;
     --bg-card: #FFFFFF;
-    --bg-cream: #FBF7EE;
-    --text: #8A6914;
-    --text-light: #6E5A2E;
-    --text-muted: #857148;
-    --border: #E6DCC6;
-    --border-light: #F0E9DA;
+    --bg-cream: #F7F5F2;
+    --text: #2C3E50;
+    --text-light: #5D6D7E;
+    --text-muted: #637381;
+    --border: #D5DDE5;
+    --border-light: #E8EDF2;
     --success: #4A7C59;
     --success-light: #E8F5E9;
-    --shadow: 0 2px 20px rgba(138, 105, 20, 0.07);
-    --shadow-hover: 0 8px 35px rgba(138, 105, 20, 0.16);
+    --shadow: 0 2px 20px rgba(44, 74, 110, 0.07);
+    --shadow-hover: 0 8px 35px rgba(44, 74, 110, 0.16);
     --radius: 12px;
     --font-serif: 'Cormorant Garamond', Georgia, serif;
     --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -60,7 +62,12 @@ body {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 33% 30%;
+    object-position: 50% 30%;
+}
+
+/* foto vertical em tela larga: desce o recorte para os rostos ficarem acima do texto */
+@media (min-aspect-ratio: 1/1) {
+    .hero-image { object-position: 50% 55%; }
 }
 
 .hero-overlay {
@@ -191,14 +198,14 @@ body {
     border-radius: var(--radius);
     padding: 1rem 1.25rem 0.75rem;
     min-width: 72px;
-    box-shadow: 0 1px 8px rgba(138, 105, 20, 0.05);
+    box-shadow: 0 1px 8px rgba(44, 74, 110, 0.05);
 }
 
 .countdown-number {
     font-family: var(--font-serif);
     font-size: 2.5rem;
     font-weight: 600;
-    color: var(--gold-text);
+    color: var(--blue);
     line-height: 1;
 }
 
@@ -259,14 +266,14 @@ body {
 }
 
 .action-card:hover .action-icon {
-    background: var(--gold-text);
+    background: var(--gold-icon);
     transform: scale(1.08);
 }
 
 .action-icon svg {
     width: 24px;
     height: 24px;
-    color: var(--gold-text);
+    color: var(--gold-icon);
     transition: color 0.3s ease;
 }
 
@@ -278,7 +285,7 @@ body {
     font-family: var(--font-serif);
     font-size: 1.2rem;
     font-weight: 500;
-    color: var(--gold-text);
+    color: var(--blue);
 }
 
 .action-desc {
@@ -292,7 +299,7 @@ body {
     font-weight: 600;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: var(--gold-text);
+    color: var(--blue);
 }
 
 /* ═══════════════ RSVP ═══════════════ */
@@ -307,7 +314,7 @@ body {
     font-size: clamp(1.8rem, 5vw, 2.4rem);
     font-weight: 400;
     text-align: center;
-    color: var(--gold-text);
+    color: var(--blue);
     margin-bottom: 0.5rem;
 }
 
@@ -317,7 +324,7 @@ body {
     font-weight: 600;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--gold-text);
+    color: var(--blue);
     margin-bottom: 0.5rem;
 }
 
@@ -351,8 +358,8 @@ body {
 .rsvp-input::placeholder { color: var(--text-muted); }
 
 .rsvp-input:focus {
-    border-color: var(--gold-line);
-    box-shadow: var(--shadow), 0 0 0 3px var(--gold-wash);
+    border-color: var(--blue-line);
+    box-shadow: var(--shadow), 0 0 0 3px var(--blue-wash);
 }
 
 .rsvp-btn {
@@ -370,17 +377,17 @@ body {
     margin: 16px auto 0;
     display: inline-block;
     padding: 12px 32px;
-    background: var(--gold-text);
+    background: var(--blue);
     color: #fff;
 }
 
 .rsvp-btn-primary:hover {
     transform: scale(1.03);
-    box-shadow: 0 6px 18px rgba(138, 105, 20, 0.3);
+    box-shadow: 0 6px 18px rgba(44, 74, 110, 0.3);
 }
 
 .rsvp-btn-primary:disabled {
-    background: #D8C9A3;
+    background: #9BAEC0;
     color: #FFFFFF;
     cursor: not-allowed;
     transform: none !important;
@@ -424,7 +431,7 @@ body {
 .rsvp-select-btn:hover {
     transform: scale(1.01);
     box-shadow: var(--shadow-hover);
-    border-color: var(--gold-line);
+    border-color: var(--blue-line);
 }
 
 .rsvp-checkbox-label {
@@ -443,8 +450,8 @@ body {
 }
 
 .rsvp-checkbox-label.selecionado {
-    background: var(--gold-wash);
-    border-color: var(--gold-line);
+    background: var(--blue-wash);
+    border-color: var(--blue-line);
 }
 
 .rsvp-checkbox {
@@ -453,7 +460,7 @@ body {
     width: 22px;
     height: 22px;
     min-width: 22px;
-    border: 2px solid var(--gold-line);
+    border: 2px solid var(--blue-line);
     border-radius: 5px;
     margin-right: 12px;
     cursor: pointer;
@@ -463,8 +470,8 @@ body {
 }
 
 .rsvp-checkbox:checked {
-    background: var(--gold-text);
-    border-color: var(--gold-text);
+    background: var(--blue);
+    border-color: var(--blue);
 }
 
 .rsvp-checkbox:checked::after {
@@ -502,7 +509,7 @@ body {
     width: 64px;
     height: 64px;
     border-radius: 50%;
-    background: var(--gold-wash);
+    background: var(--blue-wash);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -512,14 +519,14 @@ body {
 .rsvp-sucesso-icone svg {
     width: 30px;
     height: 30px;
-    color: var(--gold-text);
+    color: var(--blue);
 }
 
 .rsvp-sucesso-texto {
     font-family: var(--font-serif);
     font-size: 1.5rem;
     font-weight: 500;
-    color: var(--gold-text);
+    color: var(--blue);
 }
 
 .rsvp-sucesso-sub {
@@ -557,7 +564,7 @@ body {
     font-size: 1.3rem;
     font-weight: 400;
     font-style: italic;
-    color: var(--gold-text);
+    color: var(--blue);
     max-width: 400px;
     margin: 0 auto;
     line-height: 1.6;
@@ -594,16 +601,16 @@ body {
     font-style: italic;
     font-weight: 500;
     font-size: 1.8rem;
-    color: var(--gold-text);
+    color: var(--blue);
 }
 
 .footer-btn {
     align-self: center;
     margin-top: 1rem;
     padding: 0.6rem 1.4rem;
-    border: 1px solid var(--gold-line);
+    border: 1px solid var(--blue-line);
     border-radius: 999px;
-    color: var(--gold-text);
+    color: var(--blue);
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.08em;
@@ -611,7 +618,7 @@ body {
     transition: background 0.2s;
 }
 
-.footer-btn:hover { background: var(--gold-wash); }
+.footer-btn:hover { background: var(--blue-wash); }
 
 /* ═══════════════ SCROLL REVEAL ═══════════════ */
 .js .reveal {

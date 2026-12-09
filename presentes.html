@@ -5,24 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Presentes divertidos - Caio e Looh</title>
     <meta name="description" content="Lista de presentes divertida do casamento de Caio e Looh">
-    <link rel="stylesheet" href="css/style.css?v=10">
+    <link rel="stylesheet" href="css/style.css?v=11">
     <style>
         .pd-header { background: var(--bg-cream); text-align: center; padding: 2.5rem 1.5rem 2rem; border-bottom: 1px solid var(--border-light); }
         .pd-voltar { display: inline-block; font-size: 0.75rem; color: var(--text-muted); text-decoration: none; margin-bottom: 1.5rem; }
         .pd-logo { height: 64px; width: auto; display: block; margin: 0 auto 0.5rem; }
-        .pd-nomes { font-family: var(--font-serif); font-style: italic; font-weight: 500; font-size: 2.4rem; color: var(--gold-text); line-height: 1.1; }
-        .pd-kicker { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-text); margin: 0.75rem 0 1rem; }
+        .pd-nomes { font-family: var(--font-serif); font-style: italic; font-weight: 500; font-size: 2.4rem; color: var(--blue); line-height: 1.1; }
+        .pd-kicker { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--blue); margin: 0.75rem 0 1rem; }
         .pd-intro { max-width: 30rem; margin: 0 auto; font-size: 0.9rem; font-weight: 300; color: var(--text-light); line-height: 1.6; }
 
         .pd-grid { max-width: 960px; margin: 0 auto; padding: 2rem 1.25rem 3rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
         .pd-item { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.9rem; padding: 1.75rem 1.25rem 1.5rem;
             background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
             font: inherit; color: inherit; cursor: pointer; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
-        .pd-item:hover, .pd-item:focus-visible { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: var(--gold-line); outline: none; }
-        .pd-icone { width: 72px; height: 72px; border-radius: 50%; background: var(--gold-wash); display: grid; place-items: center; }
-        .pd-icone svg { width: 32px; height: 32px; color: var(--gold-text); }
+        .pd-item:hover, .pd-item:focus-visible { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: var(--blue-line); outline: none; }
+        .pd-icone { width: 72px; height: 72px; border-radius: 50%; background: var(--gold-soft); display: grid; place-items: center; }
+        .pd-icone svg { width: 32px; height: 32px; color: var(--gold-icon); }
         .pd-nome { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 500; line-height: 1.3; color: var(--text-light); flex: 1; }
-        .pd-valor { font-size: 1.05rem; font-weight: 600; color: var(--gold-text); letter-spacing: 0.02em; }
+        .pd-valor { font-size: 1.05rem; font-weight: 600; color: var(--blue); letter-spacing: 0.02em; }
         .pd-cta { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); }
 
         .pd-dialog { margin: auto; border: none; border-radius: 16px; padding: 0; width: min(92vw, 420px); box-shadow: 0 20px 60px rgba(40, 30, 5, 0.25); color: var(--text); }
@@ -36,11 +36,11 @@
             border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem; word-break: break-all; }
         .pd-copiar { width: 100%; margin-top: 0.75rem; }
         .pd-ajuda { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.9rem; line-height: 1.5; }
-        .pd-chave-box { margin-top: 1.1rem; padding: 0.9rem; border: 1px dashed var(--gold-line); border-radius: 10px; display: flex; flex-direction: column; align-items: center; gap: 0.35rem; }
+        .pd-chave-box { margin-top: 1.1rem; padding: 0.9rem; border: 1px dashed var(--blue-line); border-radius: 10px; display: flex; flex-direction: column; align-items: center; gap: 0.35rem; }
         .pd-chave-rotulo { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); }
-        .pd-chave { font-size: 0.95rem; font-weight: 600; color: var(--gold-text); word-break: break-all; }
-        .pd-copiar-chave { border: 1px solid var(--gold-line); background: none; color: var(--gold-text); border-radius: 999px; padding: 0.35rem 1rem; font: 600 0.72rem var(--font-sans); cursor: pointer; }
-        .pd-obrigado { font-family: var(--font-serif); font-style: italic; font-size: 1.15rem; color: var(--gold-text); margin-top: 1rem; }
+        .pd-chave { font-size: 0.95rem; font-weight: 600; color: var(--blue); word-break: break-all; }
+        .pd-copiar-chave { border: 1px solid var(--blue-line); background: none; color: var(--blue); border-radius: 999px; padding: 0.35rem 1rem; font: 600 0.72rem var(--font-sans); cursor: pointer; }
+        .pd-obrigado { font-family: var(--font-serif); font-style: italic; font-size: 1.15rem; color: var(--blue); margin-top: 1rem; }
     </style>
 </head>
 <body>
