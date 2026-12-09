@@ -7,29 +7,29 @@
 }
 
 :root {
-    /* Tema azul e dourado.
-       --blue (9:1 sobre branco) é a cor de todo texto e botão sobre fundo claro.
-       --gold (tom da logo) só sobre a foto e em detalhes (estrelas, linhas): sobre branco
-       tem contraste 1,9:1 e não serve para texto. --gold-icon (3,4:1 sobre --gold-soft)
-       é o dourado dos ícones nos círculos. */
-    --blue: #2C4A6E;
-    --blue-line: #6B8DB5;
-    --blue-wash: #E8EEF4;
+    /* Tema azul royal e dourado. Fundos azuis, destaques dourados.
+       Contraste medido (mínimo 4,5:1 para texto):
+         --gold sobre --navy 7,3:1 | sobre --navy-card 5,7:1
+         --gold-light sobre --navy 9,3:1 | --text 12,5:1 | --text-light 8,9:1 | --text-muted 6,9:1
+         --navy-deep sobre botão --gold 8,5:1 | --navy no campo branco 14:1
+       Campos de digitação continuam brancos: é onde mais se lê e escreve. */
+    --navy: #14295A;
+    --navy-card: #1D3A75;
+    --navy-deep: #0E1E42;
+    --navy-light: #264A8F;
     --gold: #E4B435;
-    --gold-icon: #9A7A24;
-    --gold-soft: #F5ECD7;
-    --bg: #FFFFFF;
-    --bg-card: #FFFFFF;
-    --bg-cream: #F7F5F2;
-    --text: #2C3E50;
-    --text-light: #5D6D7E;
-    --text-muted: #637381;
-    --border: #D5DDE5;
-    --border-light: #E8EDF2;
-    --success: #4A7C59;
-    --success-light: #E8F5E9;
-    --shadow: 0 2px 20px rgba(44, 74, 110, 0.07);
-    --shadow-hover: 0 8px 35px rgba(44, 74, 110, 0.16);
+    --gold-light: #F0CF7A;
+    --gold-line: rgba(228, 180, 53, 0.35);
+    --gold-tint: rgba(228, 180, 53, 0.13);
+    --text: #F6F1E4;
+    --text-light: #C3CEE2;
+    --text-muted: #A9B7D0;
+    --field: #FFFFFF;
+    --field-text: #14295A;
+    --field-placeholder: #5E6D88;
+    --success: #9FD8AC;
+    --shadow: 0 4px 20px rgba(5, 12, 30, 0.35);
+    --shadow-hover: 0 10px 35px rgba(5, 12, 30, 0.5);
     --radius: 12px;
     --font-serif: 'Cormorant Garamond', Georgia, serif;
     --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -39,7 +39,7 @@ html { scroll-behavior: smooth; }
 
 body {
     font-family: var(--font-sans);
-    background: var(--bg);
+    background: var(--navy);
     color: var(--text);
     line-height: 1.6;
     min-height: 100vh;
@@ -70,12 +70,13 @@ body {
     .hero-image { object-position: 50% 55%; }
 }
 
+/* escurece a base da foto em azul (contraste do texto) e funde com o fundo da página */
 .hero-overlay {
     position: absolute;
     inset: 0;
     background:
-        linear-gradient(to bottom, rgba(255, 255, 255, 0) 90.5%, rgba(255, 255, 255, 0.35) 94.5%, rgba(255, 255, 255, 0.82) 97.5%, #FFFFFF 100%),
-        linear-gradient(to bottom, rgba(20, 14, 2, 0.05) 0%, rgba(20, 14, 2, 0.1) 40%, rgba(20, 14, 2, 0.68) 56%, rgba(20, 14, 2, 0.74) 88%, rgba(20, 14, 2, 0.4) 95%, rgba(20, 14, 2, 0) 100%);
+        linear-gradient(to bottom, rgba(20, 41, 90, 0) 88%, rgba(20, 41, 90, 0.6) 94%, #14295A 100%),
+        linear-gradient(to bottom, rgba(14, 30, 66, 0.05) 0%, rgba(14, 30, 66, 0.1) 40%, rgba(14, 30, 66, 0.7) 56%, rgba(14, 30, 66, 0.78) 88%, rgba(14, 30, 66, 0.6) 100%);
 }
 
 .hero-content {
@@ -91,7 +92,7 @@ body {
     height: clamp(46px, 8vh, 76px);
     width: auto;
     margin: 0 auto 0.4rem;
-    filter: drop-shadow(0 2px 10px rgba(20, 14, 2, 0.5));
+    filter: drop-shadow(0 2px 10px rgba(5, 12, 30, 0.5));
     opacity: 0;
     animation: fadeDown 1s ease 0.2s forwards;
 }
@@ -102,7 +103,7 @@ body {
     font-size: clamp(2.3rem, min(10vw, 7vh), 4.5rem);
     font-weight: 500;
     color: var(--gold);
-    text-shadow: 0 2px 14px rgba(20, 14, 2, 0.55);
+    text-shadow: 0 2px 14px rgba(5, 12, 30, 0.55);
     line-height: 1.1;
     margin-bottom: 0.3rem;
     opacity: 0;
@@ -117,7 +118,7 @@ body {
     text-transform: uppercase;
     color: var(--gold);
     margin-bottom: 0.7rem;
-    text-shadow: 0 1px 10px rgba(20, 14, 2, 0.7);
+    text-shadow: 0 1px 10px rgba(5, 12, 30, 0.7);
     opacity: 0;
     animation: fadeDown 1s ease 0.5s forwards;
 }
@@ -127,8 +128,8 @@ body {
     flex-direction: column;
     align-items: center;
     gap: 0.25rem;
-    color: var(--gold);
-    text-shadow: 0 1px 10px rgba(20, 14, 2, 0.7);
+    color: var(--gold-light);
+    text-shadow: 0 1px 10px rgba(5, 12, 30, 0.7);
     font-size: 0.85rem;
     font-weight: 300;
     letter-spacing: 0.1em;
@@ -162,7 +163,7 @@ body {
     flex: 1;
     max-width: 80px;
     height: 1px;
-    background: linear-gradient(to var(--dir, right), var(--gold-soft), var(--gold));
+    background: linear-gradient(to var(--dir, right), rgba(228, 180, 53, 0), var(--gold));
 }
 
 .ornament::after { --dir: left; }
@@ -176,9 +177,9 @@ body {
 
 /* ═══════════════ COUNTDOWN ═══════════════ */
 .countdown-section {
-    background: var(--bg-card);
+    background: var(--navy);
     padding: 2.5rem 1.5rem;
-    border-bottom: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--gold-line);
 }
 
 .countdown {
@@ -193,19 +194,19 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    background: var(--bg-cream);
-    border: 1px solid var(--border-light);
+    background: var(--navy-card);
+    border: 1px solid var(--gold-line);
     border-radius: var(--radius);
     padding: 1rem 1.25rem 0.75rem;
     min-width: 72px;
-    box-shadow: 0 1px 8px rgba(44, 74, 110, 0.05);
+    box-shadow: var(--shadow);
 }
 
 .countdown-number {
     font-family: var(--font-serif);
     font-size: 2.5rem;
     font-weight: 600;
-    color: var(--blue);
+    color: var(--gold);
     line-height: 1;
 }
 
@@ -214,7 +215,7 @@ body {
     font-weight: 600;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: var(--text-muted);
+    color: var(--text-light);
     margin-top: 0.35rem;
 }
 
@@ -232,8 +233,8 @@ body {
 }
 
 .action-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
+    background: var(--navy-card);
+    border: 1px solid var(--gold-line);
     border-radius: var(--radius);
     padding: 2rem 1.5rem;
     text-align: center;
@@ -258,7 +259,8 @@ body {
     width: 52px;
     height: 52px;
     border-radius: 50%;
-    background: var(--gold-soft);
+    background: var(--gold-tint);
+    border: 1px solid var(--gold-line);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -266,31 +268,31 @@ body {
 }
 
 .action-card:hover .action-icon {
-    background: var(--gold-icon);
+    background: var(--gold);
     transform: scale(1.08);
 }
 
 .action-icon svg {
     width: 24px;
     height: 24px;
-    color: var(--gold-icon);
+    color: var(--gold);
     transition: color 0.3s ease;
 }
 
 .action-card:hover .action-icon svg {
-    color: #fff;
+    color: var(--navy-deep);
 }
 
 .action-title {
     font-family: var(--font-serif);
     font-size: 1.2rem;
     font-weight: 500;
-    color: var(--blue);
+    color: var(--gold);
 }
 
 .action-desc {
     font-size: 0.78rem;
-    color: var(--text-muted);
+    color: var(--text-light);
     line-height: 1.5;
 }
 
@@ -299,7 +301,7 @@ body {
     font-weight: 600;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: var(--blue);
+    color: var(--gold-light);
 }
 
 /* ═══════════════ RSVP ═══════════════ */
@@ -314,7 +316,7 @@ body {
     font-size: clamp(1.8rem, 5vw, 2.4rem);
     font-weight: 400;
     text-align: center;
-    color: var(--blue);
+    color: var(--gold);
     margin-bottom: 0.5rem;
 }
 
@@ -324,7 +326,7 @@ body {
     font-weight: 600;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--blue);
+    color: var(--gold-light);
     margin-bottom: 0.5rem;
 }
 
@@ -347,19 +349,19 @@ body {
     font-size: 16px;
     font-family: var(--font-sans);
     border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--bg-card);
-    color: var(--text);
+    border: 1px solid var(--gold-line);
+    background: var(--field);
+    color: var(--field-text);
     outline: none;
     transition: border-color 0.3s, box-shadow 0.3s;
     box-shadow: var(--shadow);
 }
 
-.rsvp-input::placeholder { color: var(--text-muted); }
+.rsvp-input::placeholder { color: var(--field-placeholder); }
 
 .rsvp-input:focus {
-    border-color: var(--blue-line);
-    box-shadow: var(--shadow), 0 0 0 3px var(--blue-wash);
+    border-color: var(--gold);
+    box-shadow: var(--shadow), 0 0 0 3px rgba(228, 180, 53, 0.45);
 }
 
 .rsvp-btn {
@@ -370,25 +372,26 @@ body {
     border: none;
     border-radius: 8px;
     cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
 }
 
 .rsvp-btn-primary {
     margin: 16px auto 0;
     display: inline-block;
     padding: 12px 32px;
-    background: var(--blue);
-    color: #fff;
+    background: var(--gold);
+    color: var(--navy-deep);
 }
 
 .rsvp-btn-primary:hover {
     transform: scale(1.03);
-    box-shadow: 0 6px 18px rgba(44, 74, 110, 0.3);
+    background: var(--gold-light);
+    box-shadow: 0 6px 18px rgba(5, 12, 30, 0.4);
 }
 
 .rsvp-btn-primary:disabled {
-    background: #9BAEC0;
-    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--text-muted);
     cursor: not-allowed;
     transform: none !important;
     box-shadow: none !important;
@@ -418,9 +421,9 @@ body {
     text-align: left;
     margin-bottom: 10px;
     padding: 14px 16px;
-    background: var(--bg-card);
+    background: var(--navy-card);
     color: var(--text);
-    border: 1px solid var(--border);
+    border: 1px solid var(--gold-line);
     border-radius: 8px;
     font-family: var(--font-sans);
     font-size: 15px;
@@ -431,7 +434,7 @@ body {
 .rsvp-select-btn:hover {
     transform: scale(1.01);
     box-shadow: var(--shadow-hover);
-    border-color: var(--blue-line);
+    border-color: var(--gold);
 }
 
 .rsvp-checkbox-label {
@@ -439,19 +442,19 @@ body {
     align-items: center;
     margin-bottom: 10px;
     padding: 12px 16px;
-    background: var(--bg-card);
+    background: var(--navy-card);
     border-radius: 8px;
     color: var(--text);
     font-family: var(--font-sans);
     font-size: 15px;
     cursor: pointer;
     transition: background 0.2s, border 0.2s;
-    border: 1px solid var(--border);
+    border: 1px solid var(--gold-line);
 }
 
 .rsvp-checkbox-label.selecionado {
-    background: var(--blue-wash);
-    border-color: var(--blue-line);
+    background: var(--navy-light);
+    border-color: var(--gold);
 }
 
 .rsvp-checkbox {
@@ -460,7 +463,7 @@ body {
     width: 22px;
     height: 22px;
     min-width: 22px;
-    border: 2px solid var(--blue-line);
+    border: 2px solid var(--gold);
     border-radius: 5px;
     margin-right: 12px;
     cursor: pointer;
@@ -470,8 +473,8 @@ body {
 }
 
 .rsvp-checkbox:checked {
-    background: var(--blue);
-    border-color: var(--blue);
+    background: var(--gold);
+    border-color: var(--gold);
 }
 
 .rsvp-checkbox:checked::after {
@@ -479,7 +482,7 @@ body {
     position: absolute;
     top: -1px;
     left: 4px;
-    color: #fff;
+    color: var(--navy-deep);
     font-size: 14px;
     font-weight: bold;
 }
@@ -509,7 +512,8 @@ body {
     width: 64px;
     height: 64px;
     border-radius: 50%;
-    background: var(--blue-wash);
+    background: var(--gold-tint);
+    border: 1px solid var(--gold-line);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -519,14 +523,14 @@ body {
 .rsvp-sucesso-icone svg {
     width: 30px;
     height: 30px;
-    color: var(--blue);
+    color: var(--gold);
 }
 
 .rsvp-sucesso-texto {
     font-family: var(--font-serif);
     font-size: 1.5rem;
     font-weight: 500;
-    color: var(--blue);
+    color: var(--gold);
 }
 
 .rsvp-sucesso-sub {
@@ -540,9 +544,9 @@ body {
 .quote-section {
     text-align: center;
     padding: 3rem 1.5rem;
-    background: var(--bg-cream);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
+    background: var(--navy-deep);
+    border-top: 1px solid var(--gold-line);
+    border-bottom: 1px solid var(--gold-line);
     position: relative;
 }
 
@@ -564,7 +568,7 @@ body {
     font-size: 1.3rem;
     font-weight: 400;
     font-style: italic;
-    color: var(--blue);
+    color: var(--gold-light);
     max-width: 400px;
     margin: 0 auto;
     line-height: 1.6;
@@ -577,7 +581,7 @@ body {
     font-weight: 500;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: var(--text-light);
+    color: var(--text-muted);
     margin-top: 0.75rem;
     position: relative;
 }
@@ -586,9 +590,8 @@ body {
 .footer {
     text-align: center;
     padding: 2rem 1.5rem 2.5rem;
-    background: var(--bg-card);
-    border-top: 1px solid var(--border-light);
-    color: var(--text-muted);
+    background: var(--navy-deep);
+    color: var(--text-light);
     font-size: 0.8rem;
     letter-spacing: 0.05em;
     display: flex;
@@ -601,16 +604,16 @@ body {
     font-style: italic;
     font-weight: 500;
     font-size: 1.8rem;
-    color: var(--blue);
+    color: var(--gold);
 }
 
 .footer-btn {
     align-self: center;
     margin-top: 1rem;
     padding: 0.6rem 1.4rem;
-    border: 1px solid var(--blue-line);
+    border: 1px solid var(--gold);
     border-radius: 999px;
-    color: var(--blue);
+    color: var(--gold);
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.08em;
@@ -618,7 +621,7 @@ body {
     transition: background 0.2s;
 }
 
-.footer-btn:hover { background: var(--blue-wash); }
+.footer-btn:hover { background: var(--gold-tint); }
 
 /* ═══════════════ SCROLL REVEAL ═══════════════ */
 .js .reveal {
