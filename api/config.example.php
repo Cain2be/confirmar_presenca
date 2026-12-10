@@ -17,6 +17,9 @@ define('ZAPI_GRUPO', '');           // ID do grupo, ex.: 120363...-group
 define('MCP_EMAIL', '');
 define('MCP_SENHA', '');
 
+// Senha do painel dos noivos (painel/index.php). Use uma senha longa. Vazia = ninguém entra.
+define('PAINEL_SENHA', '');
+
 try {
     $pdo = new PDO(
         "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
