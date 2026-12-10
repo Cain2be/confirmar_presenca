@@ -1,6 +1,8 @@
 <?php
-// Painel dos noivos: quem já confirmou presença no casamento. Só leitura, protegido por senha
-// (PAINEL_SENHA no api/config.php). Sem a senha configurada, ninguém entra.
+// Painel dos noivos: quem já confirmou presença no casamento. Só leitura, protegido por senha.
+//   noivos + PAINEL_SENHA (api/config.php): lista real. Sem a senha configurada, ninguém entra.
+//   admin + 123: modo de teste, só com os convidados fictícios abaixo. Nunca consulta o banco,
+//   por isso a senha pode ser fraca e ficar no código.
 session_set_cookie_params(['httponly' => true, 'secure' => !empty($_SERVER['HTTPS']), 'samesite' => 'Lax']);
 session_name('painel_casamento');
 session_start();
@@ -13,17 +15,35 @@ header('X-Robots-Tag: noindex, nofollow');
 $configurado = defined('PAINEL_SENHA') && PAINEL_SENHA !== '';
 $erro = '';
 
+// [nome, família, confirmado, data, telefone] (DDD 00 não existe: o link não leva a ninguém)
+const CONVIDADOS_TESTE = [
+    ['Ana Exemplo', 1, 1, '2026-12-08 10:15:00', '00000000000'],
+    ['Bruno Exemplo', 1, 1, '2026-12-08 10:15:00', null],
+    ['Clara Exemplo', 1, 0, null, null],
+    ['Diego Modelo', 2, 1, '2026-12-09 19:40:00', '00000000000'],
+    ['Elisa Modelo', 2, 1, '2026-12-09 19:40:00', null],
+    ['Fábio Amostra', 3, 0, null, null],
+];
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['sair'])) {
         $_SESSION = [];
         session_destroy();
-    } elseif ($configurado && hash_equals(PAINEL_SENHA, (string)($_POST['senha'] ?? ''))) {
-        session_regenerate_id(true);
-        $_SESSION['painel'] = true;
     } else {
-        // ponytail: só atrasa cada tentativa; se houver ataque de força bruta, bloquear por IP
-        sleep(1);
-        $erro = 'Senha incorreta.';
+        $usuario = is_string($_POST['usuario'] ?? null) ? strtolower(trim($_POST['usuario'])) : '';
+        $senha = is_string($_POST['senha'] ?? null) ? $_POST['senha'] : '';
+        $acesso = null;
+        if ($usuario === 'admin' && $senha === '123') $acesso = 'teste';
+        elseif ($usuario === 'noivos' && $configurado && hash_equals(PAINEL_SENHA, $senha)) $acesso = 'real';
+
+        if ($acesso) {
+            session_regenerate_id(true);
+            $_SESSION['painel'] = $acesso;
+        } else {
+            // ponytail: só atrasa cada tentativa; se houver ataque de força bruta, bloquear por IP
+            sleep(1);
+            $erro = 'Usuário ou senha incorretos.';
+        }
     }
     if ($erro === '') {
         header('Location: ./');   // recarregar a página não reenvia o formulário
@@ -31,14 +51,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$logado = $configurado && !empty($_SESSION['painel']);
+$acesso = $_SESSION['painel'] ?? null;
+$teste = $acesso === 'teste';
+$logado = $teste || ($acesso === 'real' && $configurado);
 $e = fn($s) => htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
 
 $familias = [];
 $total = $confirmados = 0;
 if ($logado) {
-    $linhas = $pdo->query('SELECT full_name, family_id, confirmed, confirmed_at, phone_number
-        FROM wp_torti_guests WHERE invited_cha = 3 ORDER BY family_id, id')->fetchAll();
+    $linhas = $teste
+        ? array_map(fn($c) => array_combine(['full_name', 'family_id', 'confirmed', 'confirmed_at', 'phone_number'], $c), CONVIDADOS_TESTE)
+        : $pdo->query('SELECT full_name, family_id, confirmed, confirmed_at, phone_number
+            FROM wp_torti_guests WHERE invited_cha = 3 ORDER BY family_id, id')->fetchAll();
     foreach ($linhas as $g) {
         $g['ok'] = (int)$g['confirmed'] === 1;
         $total++;
@@ -63,6 +87,7 @@ if ($logado) {
         .pn { max-width: 640px; margin: 0 auto; padding: 2rem 1rem 3rem; }
         .pn-logo { height: 56px; width: auto; display: block; margin: 0 auto 0.75rem; }
         .pn-erro { color: #FFC9C2; font-size: 0.85rem; margin-top: 0.75rem; text-align: center; }
+        .pn-teste { margin-top: 0.75rem; padding: 0.6rem 1rem; border: 1px dashed var(--gold); border-radius: 8px; color: var(--gold-light); font-size: 0.82rem; text-align: center; }
         .pn .countdown { margin: 1.5rem auto; }
         .pn .countdown-item { flex: 1; }
         .pn-filtros { display: flex; gap: 0.5rem; margin: 0.75rem 0 1.25rem; }
@@ -87,18 +112,17 @@ if ($logado) {
 
 <?php if (!$logado): ?>
     <p class="section-subtitle">Área dos noivos</p>
-    <?php if (!$configurado): ?>
-        <p class="rsvp-msg">O painel ainda não tem senha. Configure PAINEL_SENHA no arquivo api/config.php.</p>
-    <?php else: ?>
     <form method="post" class="rsvp-container">
+        <label class="rsvp-phone-label" for="usuario">Usuário</label>
+        <input type="text" id="usuario" name="usuario" class="rsvp-input" autocomplete="username" autocapitalize="none" required autofocus>
         <label class="rsvp-phone-label" for="senha">Senha</label>
-        <input type="password" id="senha" name="senha" class="rsvp-input" autocomplete="current-password" required autofocus>
+        <input type="password" id="senha" name="senha" class="rsvp-input" autocomplete="current-password" required>
         <button class="rsvp-btn rsvp-btn-primary">Entrar</button>
         <?php if ($erro): ?><p class="pn-erro" role="alert"><?= $e($erro) ?></p><?php endif; ?>
     </form>
-    <?php endif; ?>
 
 <?php else: ?>
+    <?php if ($teste): ?><p class="pn-teste">Modo de teste: estes convidados são fictícios</p><?php endif; ?>
     <div class="countdown">
         <div class="countdown-item"><span class="countdown-number"><?= $confirmados ?></span><span class="countdown-label">Confirmados</span></div>
         <div class="countdown-item"><span class="countdown-number"><?= $total - $confirmados ?></span><span class="countdown-label">Faltam</span></div>
