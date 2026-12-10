@@ -1,6 +1,8 @@
 <?php
 // Painel dos noivos: quem já confirmou presença no casamento. Só leitura, protegido por senha.
-//   noivos + PAINEL_SENHA (api/config.php): lista real. Sem a senha configurada, ninguém entra.
+//   Usuários de verdade: tabela wp_torti_painel_usuarios (senha com hash), criados pelos próprios noivos
+//   no link ./?convite=CÓDIGO. O link para de funcionar ao chegar em MAX_USUARIOS; senha esquecida:
+//   apagar a linha do usuário na tabela e criar de novo pelo mesmo link.
 //   admin + 123: modo de teste, só com os convidados fictícios abaixo. Nunca consulta o banco,
 //   por isso a senha pode ser fraca e ficar no código.
 session_set_cookie_params(['httponly' => true, 'secure' => !empty($_SERVER['HTTPS']), 'samesite' => 'Lax']);
@@ -12,8 +14,29 @@ header('Content-Type: text/html; charset=utf-8');   // o config.php define JSON
 header('Cache-Control: no-store');
 header('X-Robots-Tag: noindex, nofollow');
 
-$configurado = defined('PAINEL_SENHA') && PAINEL_SENHA !== '';
+const MAX_USUARIOS = 2;
+const CONVITE_SHA256 = '2e785efdcf03df25bc71c194abc3f318508a572bc9f4751fe5f2609334fb207d';   // só o hash: o código não fica no repositório
+
 $erro = '';
+$texto = fn($campo) => is_string($_POST[$campo] ?? null) ? $_POST[$campo] : '';
+$usuario = strtolower(trim($texto('usuario')));
+$senha = $texto('senha');
+
+function criar_tabela_usuarios(PDO $pdo): void
+{
+    $pdo->exec('CREATE TABLE IF NOT EXISTS wp_torti_painel_usuarios (
+        usuario VARCHAR(30) PRIMARY KEY,
+        senha_hash VARCHAR(255) NOT NULL,
+        criado_em DATETIME NOT NULL
+    )');
+}
+
+$convite = is_string($_GET['convite'] ?? null) && hash_equals(CONVITE_SHA256, hash('sha256', $_GET['convite']));
+$vagas = 0;
+if ($convite) {
+    criar_tabela_usuarios($pdo);
+    $vagas = MAX_USUARIOS - (int)$pdo->query('SELECT COUNT(*) FROM wp_torti_painel_usuarios')->fetchColumn();
+}
 
 // [nome, família, confirmado, data, telefone] (DDD 00 não existe: o link não leva a ninguém)
 const CONVIDADOS_TESTE = [
@@ -29,12 +52,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['sair'])) {
         $_SESSION = [];
         session_destroy();
+    } elseif ($convite && $vagas > 0) {
+        $existe = $pdo->prepare('SELECT COUNT(*) FROM wp_torti_painel_usuarios WHERE usuario = ?');
+        $existe->execute([$usuario]);
+        if (!preg_match('/^[a-z0-9._-]{3,30}$/', $usuario)) $erro = 'Usuário: de 3 a 30 letras sem acento, números, ponto ou traço.';
+        elseif ($usuario === 'admin' || $existe->fetchColumn()) $erro = 'Esse usuário já existe. Escolha outro.';
+        elseif (strlen($senha) < 8) $erro = 'A senha precisa de pelo menos 8 caracteres.';
+        elseif ($senha !== $texto('senha2')) $erro = 'As duas senhas não são iguais.';
+        else {
+            $pdo->prepare('INSERT INTO wp_torti_painel_usuarios (usuario, senha_hash, criado_em) VALUES (?, ?, ?)')
+                ->execute([$usuario, password_hash($senha, PASSWORD_DEFAULT), date('Y-m-d H:i:s')]);
+            session_regenerate_id(true);
+            $_SESSION['painel'] = 'real';
+        }
     } else {
-        $usuario = is_string($_POST['usuario'] ?? null) ? strtolower(trim($_POST['usuario'])) : '';
-        $senha = is_string($_POST['senha'] ?? null) ? $_POST['senha'] : '';
         $acesso = null;
-        if ($usuario === 'admin' && $senha === '123') $acesso = 'teste';
-        elseif ($usuario === 'noivos' && $configurado && hash_equals(PAINEL_SENHA, $senha)) $acesso = 'real';
+        if ($usuario === 'admin') {
+            if ($senha === '123') $acesso = 'teste';
+        } else {
+            criar_tabela_usuarios($pdo);
+            $st = $pdo->prepare('SELECT senha_hash FROM wp_torti_painel_usuarios WHERE usuario = ?');
+            $st->execute([$usuario]);
+            $hash = $st->fetchColumn();
+            if ($hash && password_verify($senha, $hash)) $acesso = 'real';
+        }
 
         if ($acesso) {
             session_regenerate_id(true);
@@ -53,7 +94,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $acesso = $_SESSION['painel'] ?? null;
 $teste = $acesso === 'teste';
-$logado = $teste || ($acesso === 'real' && $configurado);
+$logado = $teste || $acesso === 'real';
+$criando = $convite && $vagas > 0;   // com o link de convite válido, mostra a tela de criar usuário
+if ($criando) $logado = false;
 $e = fn($s) => htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
 
 $familias = [];
@@ -72,6 +115,23 @@ if ($logado) {
     // quem confirmou por último aparece primeiro
     $ultima = fn($f) => max(array_map(fn($g) => $g['ok'] ? (string)$g['confirmed_at'] : '', $f));
     uasort($familias, fn($a, $b) => $ultima($b) <=> $ultima($a));
+
+    // Planilha dos confirmados: CSV com ; e BOM, que o Excel em português abre direto em colunas.
+    if (isset($_GET['planilha'])) {
+        header('Content-Type: text/csv; charset=utf-8');
+        header('Content-Disposition: attachment; filename="confirmados-casamento-' . ($teste ? 'TESTE-' : '') . date('Y-m-d') . '.csv"');
+        $csv = fopen('php://output', 'w');
+        fwrite($csv, "\xEF\xBB\xBF");
+        fputcsv($csv, ['Nome', 'Família', 'Confirmou em', 'Telefone'], ';', '"', '');
+        foreach ($linhas as $g) {
+            if ((int)$g['confirmed'] !== 1) continue;
+            // formatado como (16) 99999-0000 para o Excel não virar número
+            $fone = preg_replace('/^(\d{2})(\d{4,5})(\d{4})$/', '($1) $2-$3', preg_replace('/\D/', '', (string)$g['phone_number']));
+            fputcsv($csv, [trim($g['full_name']), $g['family_id'],
+                $g['confirmed_at'] ? date('d/m/Y H:i', strtotime($g['confirmed_at'])) : '', $fone], ';', '"', '');
+        }
+        exit;
+    }
 }
 ?>
 <!DOCTYPE html>
@@ -102,6 +162,8 @@ if ($logado) {
         .pn-nome { flex: 1; font-size: 0.95rem; line-height: 1.35; overflow-wrap: anywhere; }
         .pn-nome small { display: block; font-size: 0.75rem; color: var(--text-light); }
         .pn-fone { color: var(--gold-light); font-size: 0.8rem; white-space: nowrap; }
+        .pn-planilha { display: block; width: fit-content; margin: 1.75rem auto 0; padding: 0.75rem 1.5rem; border-radius: 8px; background: var(--gold); color: var(--navy-deep); font-size: 0.9rem; font-weight: 600; text-decoration: none; }
+        .pn-planilha:hover { background: var(--gold-light); }
         .pn-sair { display: block; margin: 2rem auto 0; background: none; border: none; color: var(--text-light); font: 0.8rem var(--font-sans); text-decoration: underline; cursor: pointer; padding: 0.5rem; }
     </style>
 </head>
@@ -111,13 +173,17 @@ if ($logado) {
     <h1 class="section-title">Confirmações</h1>
 
 <?php if (!$logado): ?>
-    <p class="section-subtitle">Área dos noivos</p>
+    <p class="section-subtitle"><?= $criando ? 'Crie o seu usuário para ver os convidados' : 'Área dos noivos' ?></p>
     <form method="post" class="rsvp-container">
         <label class="rsvp-phone-label" for="usuario">Usuário</label>
-        <input type="text" id="usuario" name="usuario" class="rsvp-input" autocomplete="username" autocapitalize="none" required autofocus>
+        <input type="text" id="usuario" name="usuario" class="rsvp-input" autocomplete="username" autocapitalize="none" required autofocus value="<?= $e($usuario) ?>">
         <label class="rsvp-phone-label" for="senha">Senha</label>
-        <input type="password" id="senha" name="senha" class="rsvp-input" autocomplete="current-password" required>
-        <button class="rsvp-btn rsvp-btn-primary">Entrar</button>
+        <input type="password" id="senha" name="senha" class="rsvp-input" autocomplete="<?= $criando ? 'new-password' : 'current-password' ?>" required>
+        <?php if ($criando): ?>
+        <label class="rsvp-phone-label" for="senha2">Repita a senha</label>
+        <input type="password" id="senha2" name="senha2" class="rsvp-input" autocomplete="new-password" required>
+        <?php endif; ?>
+        <button class="rsvp-btn rsvp-btn-primary"><?= $criando ? 'Criar usuário' : 'Entrar' ?></button>
         <?php if ($erro): ?><p class="pn-erro" role="alert"><?= $e($erro) ?></p><?php endif; ?>
     </form>
 
@@ -154,6 +220,7 @@ if ($logado) {
     <p class="rsvp-msg" id="vazio" hidden>Ninguém nesta lista.</p>
     <?php endif; ?>
 
+    <?php if ($confirmados): ?><a class="pn-planilha" href="?planilha=1">Baixar planilha dos confirmados</a><?php endif; ?>
     <form method="post"><button class="pn-sair" name="sair" value="1">Sair</button></form>
 
     <script>
