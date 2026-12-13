@@ -304,6 +304,44 @@ body {
     color: var(--gold-light);
 }
 
+/* Linha com um card só (Confirmar Presença, Lista de Presentes): centralizado, na largura de um card da dupla */
+.actions-grid-single {
+    grid-template-columns: minmax(0, 330px);
+    justify-content: center;
+}
+
+/* Card da lista de presentes: não é um link inteiro, tem dois botões */
+.gift-card { cursor: default; }
+
+.gift-card-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    width: 100%;
+    margin-top: 0.25rem;
+}
+
+.gift-btn {
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    color: var(--gold);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+}
+
+.gift-btn:hover { background: var(--gold-tint); }
+
+.gift-btn-primary {
+    background: var(--gold);
+    color: var(--navy-deep);
+}
+
+.gift-btn-primary:hover { background: var(--gold-light); }
+
 /* ═══════════════ RSVP ═══════════════ */
 .rsvp-section {
     max-width: 550px;

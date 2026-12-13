@@ -107,7 +107,7 @@ $iniciais = function ($nome) {
 };
 $ate = fn($data) => (int)(new DateTime('today', $fuso))->diff(new DateTime($data, $fuso))->format('%r%a');
 $dias = $ate('2027-02-20');
-$prazo = $ate('2027-01-30');
+$prazo = $ate('2027-01-20');
 
 $familias = [];
 $total = $confirmados = 0;
@@ -344,7 +344,7 @@ if ($logado) {
         </div>
     </section>
     <p class="novas" id="novas" role="status" hidden></p>
-    <?php if ($prazo >= 0): ?><p class="prazo"><?= $prazo === 0 ? 'Hoje é o último dia para confirmar' : 'O prazo para confirmar termina em ' . ($prazo === 1 ? '1 dia' : "$prazo dias") . ' (30/01)' ?></p><?php endif; ?>
+    <?php if ($prazo >= 0): ?><p class="prazo"><?= $prazo === 0 ? 'Hoje é o último dia para confirmar' : 'O prazo para confirmar termina em ' . ($prazo === 1 ? '1 dia' : "$prazo dias") . ' (20/01)' ?></p><?php endif; ?>
 
     <div class="barra">
         <input type="search" id="busca" class="campo" placeholder="Buscar por nome" aria-label="Buscar por nome">
