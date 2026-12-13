@@ -13,6 +13,7 @@
         .pd-logo { height: 64px; width: auto; display: block; margin: 0 auto 0.5rem; }
         .pd-nomes { font-family: var(--font-serif); font-style: italic; font-weight: 500; font-size: 2.4rem; color: var(--gold); line-height: 1.1; }
         .pd-kicker { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-light); margin: 0.75rem 0 1rem; }
+        .pd-intro { max-width: 30rem; margin: 0 auto; font-size: 0.9rem; font-weight: 300; color: var(--text-light); line-height: 1.6; }
 
         .pd-grid { max-width: 960px; margin: 0 auto; padding: 2rem 1.25rem 3rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
         .pd-item { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.9rem; padding: 1.75rem 1.25rem 1.5rem;
@@ -66,6 +67,7 @@
         <img src="img/logo-cl.png" alt="CL" class="pd-logo">
         <div class="pd-nomes">Caio e Looh</div>
         <p class="pd-kicker">Lista de presentes divertida</p>
+        <p class="pd-intro">Aqui os presentes são de mentirinha, mas o Pix é de verdade. Escolha o seu, toque nele e copie o código para pagar no app do seu banco.</p>
     </header>
 
     <main class="pd-grid" id="lista"></main>
@@ -132,15 +134,15 @@
     // [ícone, presente, valor em reais (null = o convidado escolhe), foto opcional no lugar do ícone (4:3)]
     // Em ordem crescente de preço, sem valores repetidos; o valor livre fica por último.
     const PRESENTES = [
-        ['coracao', 'Coquinha para a noiva no primeiro mês da casa nova', 12.00, 'img/presentes/coquinha.jpg'],
         ['escudo', 'Para o noivo não esquecer de depilar o corpo', 13.00, 'img/presentes/depilar.jpg'],
-        ['brilho', 'Colaboração para unha da noiva', 15.00, 'img/presentes/unha-cabelo.jpg'],
-        ['aviao', 'Olha o aviãozinhooo', 19.00, 'img/presentes/aviaozinho.jpg'],
-        ['sacola', 'Sapato para o noivo largar o social', 20.00, 'img/presentes/sapato-noivo.jpg'],
+        ['brilho', 'Uma mecha pintada do cabelo da noiva', 15.00, 'img/presentes/mecha-cabelo.jpg'],
+        ['coracao', 'Coquinha para a noiva no primeiro mês da casa nova', 18.00, 'img/presentes/coquinha.jpg'],
+        ['aviao', 'Olha o aviãozinhooo', 20.00, 'img/presentes/aviaozinho.jpg'],
         ['coracao', 'Permissão para dar um tapa na bunda do noivo', 22.00, 'img/presentes/tapa.jpg'],
         ['trofeu', 'Ingresso de futebol para o noivo, com autorização assinada pela esposa', 23.00, 'img/presentes/futebol.jpg'],
         ['lagrima', 'Lenços para a mãe da noiva (e para o noivo, que também vai chorar)', 24.90, 'img/presentes/lencos.jpg'],
         ['gps', 'Permissão para ir embora sem se despedir', 25.00, 'img/presentes/ir-embora.jpg'],
+        ['sacola', 'Sapato para o noivo largar o social', 30.00, 'img/presentes/sapato-noivo.jpg'],
         ['cama', 'Curso intensivo de como dobrar lençol de elástico', 33.33, 'img/presentes/lencol.jpg'],
         ['brilho', 'Corte de cabelo do noivo para o casamento', 35.00, 'img/presentes/corte-cabelo.jpg'],
         ['tv', 'Vale night para o noivo jogar com os amigos', 38.00, 'img/presentes/vale-night.jpg'],
