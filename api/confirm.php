@@ -7,11 +7,11 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-// Confirmações até 30/01/2027 (horário de Brasília). A tela também bloqueia, mas quem garante é aqui.
+// Confirmações até 20/01/2027 (horário de Brasília). A tela também bloqueia, mas quem garante é aqui.
 $fuso = new DateTimeZone('America/Sao_Paulo');
 $agora = new DateTime('now', $fuso);
-if ($agora >= new DateTime('2027-01-31 00:00:00', $fuso)) {
-    echo json_encode(['success' => false, 'erro' => 'O prazo para confirmar presença terminou em 30 de janeiro.']);
+if ($agora >= new DateTime('2027-01-21 00:00:00', $fuso)) {
+    echo json_encode(['success' => false, 'erro' => 'O prazo para confirmar presença terminou em 20 de janeiro.']);
     exit;
 }
 
