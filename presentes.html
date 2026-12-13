@@ -132,7 +132,8 @@
     };
 
     // [ícone, presente, valor em reais (null = o convidado escolhe), foto opcional no lugar do ícone (4:3)]
-    // Em ordem crescente de preço, sem valores repetidos; o valor livre fica por último.
+    // Em ordem crescente de preço, sem valores repetidos. Exceções: "aquele que não deu nada" é o penúltimo
+    // e o valor livre é o último.
     const PRESENTES = [
         ['escudo', 'Para o noivo não esquecer de depilar o corpo', 13.00, 'img/presentes/depilar.jpg'],
         ['brilho', 'Uma mecha pintada do cabelo da noiva', 15.00, 'img/presentes/mecha-cabelo.jpg'],
@@ -142,11 +143,14 @@
         ['trofeu', 'Ingresso de futebol para o noivo, com autorização assinada pela esposa', 23.00, 'img/presentes/futebol.jpg'],
         ['lagrima', 'Lenços para a mãe da noiva (e para o noivo, que também vai chorar)', 24.90, 'img/presentes/lencos.jpg'],
         ['gps', 'Permissão para ir embora sem se despedir', 25.00, 'img/presentes/ir-embora.jpg'],
+        ['conversa', 'Kit primeira DR de casados (chocolate incluso)', 27.00, 'img/presentes/primeira-dr.jpg'],
         ['sacola', 'Sapato para o noivo largar o social', 30.00, 'img/presentes/sapato-noivo.jpg'],
         ['cama', 'Curso intensivo de como dobrar lençol de elástico', 33.33, 'img/presentes/lencol.jpg'],
         ['brilho', 'Corte de cabelo do noivo para o casamento', 35.00, 'img/presentes/corte-cabelo.jpg'],
         ['tv', 'Vale night para o noivo jogar com os amigos', 38.00, 'img/presentes/vale-night.jpg'],
+        ['pizza', 'Pizza de domingo, porque ninguém vai querer cozinhar', 39.00, 'img/presentes/pizza.jpg'],
         ['brilho', 'Pedicure da noiva', 40.00, 'img/presentes/pedicure.jpg'],
+        ['sacola', 'Mais uma blusa da igreja que a noiva "realmente precisa"', 45.00, 'img/presentes/blusa-igreja.jpg'],
         ['gps', 'GPS para quando o noivo disser "eu sei chegar, confia"', 47.30, 'img/presentes/gps.jpg'],
         ['coracao', 'Toma aqui uns 50 reais', 50.00, 'img/presentes/toma-50.jpg'],
         ['tv', 'The Sims para a noiva não reclamar da noite de jogos dos meninos', 55.00, 'img/presentes/the-sims.jpg'],
@@ -154,20 +158,17 @@
         ['talheres', 'Jantar fora para quando a noiva disser que "tanto faz"', 59.90, 'img/presentes/jantar-fora.jpg'],
         ['talheres', 'Sushi para a noiva esquecer que tem horarinho de Quinta-feira', 61.99, 'img/presentes/sushi.jpg'],
         ['escudo', 'Alvará para meter o louco na festa', 67.00, 'img/presentes/alvara.jpg'],
-        ['pizza', 'Pizza de domingo, porque ninguém vai querer cozinhar', 69.90, 'img/presentes/pizza.jpg'],
         ['cama', 'Edredom para a noiva sempre estar coberta de razão', 69.96, 'img/presentes/edredom-razao.jpg'],
-        ['conversa', 'Kit primeira DR de casados (chocolate incluso)', 77.77, 'img/presentes/primeira-dr.jpg'],
         ['conversa', 'Visita na casa dos noivos para jogar truco', 79.00, 'img/presentes/truco.jpg'],
         ['pata', 'Ração adiantada para o pet que ainda nem existe', 89.00, 'img/presentes/racao-pet.jpg'],
         ['aviao', 'Uma asinha do avião da lua de mel', 89.90, 'img/presentes/aviao.jpg'],
-        ['coracao', 'Para não ser lembrado como "aquele que não deu nada"', 100.00, 'img/presentes/nao-deu-nada.jpg'],
         ['brilho', 'Colaboração para unha da noiva', 130.00, 'img/presentes/unha-gato.jpg'],
         ['trofeu', 'Um mês de academia para o noivo ficar bombado', 139.90, 'img/presentes/academia.jpg'],
         ['cama', 'Ganhar folga na Segunda-Feira', 150.00, 'img/presentes/folga-segunda.jpg'],
-        ['sacola', 'Mais uma blusa da igreja que a noiva "realmente precisa"', 179.90, 'img/presentes/blusa-igreja.jpg'],
         ['escudo', 'Terapia de casal preventiva (só por garantia)', 200.00, 'img/presentes/terapia.jpg'],
         ['neve', 'Conta de luz do primeiro verão em Ribeirão Preto com o ar ligado', 287.45, 'img/presentes/conta-de-luz.jpg'],
         ['brilho', 'Mais 1 hora de festa', 300.00, 'img/presentes/mais-1-hora.jpg'],
+        ['coracao', 'Para não ser lembrado como "aquele que não deu nada"', 10.00, 'img/presentes/nao-deu-nada.jpg'],
         ['brilho', 'Valor livre: você decide o tamanho do carinho', null, 'img/presentes/valor-livre.jpg'],
     ];
 
